@@ -1,11 +1,10 @@
-<<<<<<< HEAD
 # RepoLens
 
 AI-powered codebase understanding web app. Paste any public GitHub repository URL, index its AST-chunked code into PostgreSQL + `pgvector`, and ask questions backed by clickable file and line-number citations.
 
 ## Tech Stack
 
-- **Backend (`backend/`):** Python 3.11+, FastAPI, SQLAlchemy (async) + `asyncpg`, `pgvector`, `tree-sitter` + `tree-sitter-language-pack`, `google-genai` (`text-embedding-004` + `gemini-2.5-flash` Structured Outputs)
+- **Backend (`backend/`):** Python 3.11+, FastAPI, SQLAlchemy (async) + `asyncpg`, `pgvector`, `tree-sitter` + `tree-sitter-language-pack`, `google-genai` (`gemini-embedding-001` + configured Gemini chat model)
 - **Database (`docker-compose.yml`):** PostgreSQL 16 with `pgvector/pgvector:pg16`
 - **Frontend (`frontend/`):** React, Vite, Tailwind CSS, Lucide icons, PrismJS syntax-highlighted code viewer
 
@@ -36,6 +35,3 @@ AI-powered codebase understanding web app. Paste any public GitHub repository UR
    ```
 
 Open `http://localhost:5173`.
-=======
-# REPOLENS
->>>>>>> a356751f9b9a94b70fde4285c8dff1feb7364272
