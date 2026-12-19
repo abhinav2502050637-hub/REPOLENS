@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RepoLens
 
 AI-powered codebase understanding web app. Paste any public GitHub repository URL, index its AST-chunked code into PostgreSQL + `pgvector`, and ask questions backed by clickable file and line-number citations.
@@ -35,3 +36,6 @@ AI-powered codebase understanding web app. Paste any public GitHub repository UR
    ```
 
 Open `http://localhost:5173`.
+=======
+# REPOLENS
+>>>>>>> a356751f9b9a94b70fde4285c8dff1feb7364272
