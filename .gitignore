@@ -1,0 +1,28 @@
+
+# Secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Python
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Node
+node_modules/
+dist/
+
+# Build files
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

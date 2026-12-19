@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --rl-bg: #09090b;
+  --rl-surface: #111116;
+  --rl-elevated: #17171f;
+  --rl-border: #27272f;
+  --rl-violet: #8b5cf6;
+  --rl-indigo: #6366f1;
+  --rl-scrollbar-track: #0b0b0f;
+  --rl-scrollbar-thumb: #2b2b36;
+  accent-color: var(--rl-violet);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--rl-bg);
+  color: #f4f4f5;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Custom thin scrollbars */
+.repolens-scroll {
+  scrollbar-color: var(--rl-scrollbar-thumb) var(--rl-scrollbar-track);
+  scrollbar-width: thin;
+}
+
+@supports not (scrollbar-color: auto) {
+  .repolens-scroll {
+    scrollbar-width: auto;
+  }
+  .repolens-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .repolens-scroll::-webkit-scrollbar-thumb {
+    background: var(--rl-scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  .repolens-scroll::-webkit-scrollbar-track {
+    background: var(--rl-scrollbar-track);
+  }
+}
+
+/* Subtle architectural grid for Landing Dashboard */
+.rl-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 75% 58% at 50% 12%, black 20%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rl-grid-bg {
+    animation: rl-grid-drift 28s linear infinite;
+  }
+
+  @keyframes rl-grid-drift {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 40px 40px;
+    }
+  }
+}
+
+/* Compact indeterminate progress sweep */
+.rl-progress-bar {
+  position: relative;
+  overflow: hidden;
+  background-color: #1f1f2a;
+}
+
+.rl-progress-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rl-progress-bar::after {
+    animation: rl-indeterminate 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes rl-indeterminate {
+    0% {
+      transform: translateX(-110%);
+    }
+    100% {
+      transform: translateX(240%);
+    }
+  }
+}
+
+/* Typing indicator dots */
+.rl-typing-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #8b5cf6;
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rl-typing-dot {
+    animation: rl-dot-pulse 1.2s ease-in-out infinite;
+  }
+  .rl-typing-dot:nth-child(2) {
+    animation-delay: 0.16s;
+  }
+  .rl-typing-dot:nth-child(3) {
+    animation-delay: 0.32s;
+  }
+
+  @keyframes rl-dot-pulse {
+    0%,
+    80%,
+    100% {
+      opacity: 0.3;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* Skeleton shimmer */
+.rl-skeleton-bar {
+  background-color: #1c1c26;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rl-skeleton-bar {
+    background-image: linear-gradient(
+      110deg,
+      transparent 25%,
+      rgba(139, 92, 246, 0.08) 50%,
+      transparent 75%
+    );
+    background-size: 200% 100%;
+    animation: rl-shimmer 1.7s linear infinite;
+  }
+
+  @keyframes rl-shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* PrismJS dark IDE palette */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.token.keyword,
+.token.tag,
+.token.selector,
+.token.important,
+.token.atrule {
+  color: #c4b5fd;
+}
+
+.token.string,
+.token.char,
+.token.attr-value,
+.token.builtin {
+  color: #6ee7b7;
+}
+
+.token.function,
+.token.method {
+  color: #93c5fd;
+}
+
+.token.number,
+.token.boolean,
+.token.constant {
+  color: #fcd34d;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.token.punctuation {
+  color: #a1a1aa;
+}
+
+.token.class-name,
+.token.attr-name,
+.token.property {
+  color: #f9a8d4;
+}
+
+/* Markdown styling inside AI assistant replies */
+.repolens-markdown {
+  color: #e4e4e7;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.repolens-markdown p {
+  margin-bottom: 0.65rem;
+}
+
+.repolens-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.repolens-markdown ul,
+.repolens-markdown ol {
+  margin: 0.45rem 0 0.7rem 1.25rem;
+}
+
+.repolens-markdown ul {
+  list-style-type: disc;
+}
+
+.repolens-markdown ol {
+  list-style-type: decimal;
+}
+
+.repolens-markdown li {
+  margin-bottom: 0.25rem;
+}
+
+.repolens-markdown h1,
+.repolens-markdown h2,
+.repolens-markdown h3 {
+  color: #fafafa;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.repolens-markdown h1 {
+  font-size: 1rem;
+}
+.repolens-markdown h2 {
+  font-size: 0.94rem;
+}
+.repolens-markdown h3 {
+  font-size: 0.88rem;
+}
+
+.repolens-markdown code {
+  font-size: 0.81em;
+  background-color: #17171f;
+  border: 1px solid #27272f;
+  color: #ddd6fe;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.35rem;
+}
+
+.repolens-markdown pre {
+  margin: 0.65rem 0;
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.625rem;
+  background-color: #09090b;
+  border: 1px solid #27272f;
+  overflow-x: auto;
+}
+
+.repolens-markdown pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #e4e4e7;
+  font-size: 0.8rem;
+}
+
+.repolens-markdown blockquote {
+  border-left: 2px solid #8b5cf6;
+  padding-left: 0.75rem;
+  color: #a1a1aa;
+  margin: 0.5rem 0;
+}
+
+.repolens-markdown a {
+  color: #a78bfa;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
